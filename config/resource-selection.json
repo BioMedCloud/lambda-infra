@@ -1,0 +1,30 @@
+{
+  "default": {
+    "jobQueue": "SMLMJobQueue"
+  },
+  "algorithms": {
+    "two_d_gaussian": [
+      {
+        "tier": "small",
+        "maxSizeGB": 0.75,
+        "instanceType": "c7i.xlarge",
+        "jobQueue": "BioMedCloudC7iXlargeJobQueue",
+        "jobDefinition": "BioMedCloudTwoDGaussianC7iXlargeJobDefinition"
+      },
+      {
+        "tier": "medium",
+        "maxSizeGB": 5,
+        "instanceType": "g6.xlarge",
+        "jobQueue": "BioMedCloudG6XlargeJobQueue",
+        "jobDefinition": "BioMedCloudTwoDGaussianG6XlargeJobDefinition"
+      },
+      {
+        "tier": "large",
+        "maxSizeGB": null,
+        "instanceType": "g6.4xlarge",
+        "jobQueue": "BioMedCloudG64xlargeJobQueue",
+        "jobDefinition": "BioMedCloudTwoDGaussianG64xlargeJobDefinition"
+      }
+    ]
+  }
+}
