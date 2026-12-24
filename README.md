@@ -1,6 +1,6 @@
 # Lambda-Infra
 
-This is the code repo for the AWS Lambda Functions CDK of BioMedCloud, a cloud computing platform for biomedical image analysis. See [BioMedCloud](https://github.com/yumoye/BioMedCloud) for an overview of all components. The backend calls these functions to manage AWS Batch jobs:
+This is the code repo for the AWS Lambda Functions CDK of BioMedCloud, a cloud computing platform for biomedical image analysis. See [BioMedCloud](https://github.com/BioMedCloud) for an overview of all components. The backend calls these functions to manage AWS Batch jobs:
 
 | Function | Purpose |
 | --- | --- |
@@ -12,7 +12,7 @@ This is the code repo for the AWS Lambda Functions CDK of BioMedCloud, a cloud c
 
 `config/resource-selection.json` maps each benchmarked algorithm and the size of the input archive to a job queue and a job definition (1 GB = 1024^3 bytes, upper bounds are inclusive). Algorithms that are not in the table, and tasks whose input size is unknown, use the default queue `SMLMJobQueue` and the job definition `SMLM<Algorithm>JobDefinition`.
 
-The queues and job definitions in the table are created by the `BioMedCloudSizeTiersStack` in [`BioMedCloud-batch-infra`](https://github.com/yumoye/BioMedCloud-batch-infra), which must be deployed first. The names in the two repos must match.
+The queues and job definitions in the table are created by the `BioMedCloudSizeTiersStack` in [`BioMedCloud-batch-infra`](https://github.com/BioMedCloud/BioMedCloud-batch-infra), which must be deployed first. The names in the two repos must match.
 
 ## Environment variables
 
@@ -91,7 +91,7 @@ npx cdk diff
 npx cdk deploy
 ```
 
-Deploy the stacks of [`BioMedCloud-batch-infra`](https://github.com/yumoye/BioMedCloud-batch-infra) first. Put the names of the functions into `LAMBDA_TRIGGER`, `LAMBDA_DESCRIBER` and `LAMBDA_TERMINATOR` of [`BioMedCloud-backend`](https://github.com/yumoye/BioMedCloud-backend).
+Deploy the stacks of [`BioMedCloud-batch-infra`](https://github.com/BioMedCloud/BioMedCloud-batch-infra) first. Put the names of the functions into `LAMBDA_TRIGGER`, `LAMBDA_DESCRIBER` and `LAMBDA_TERMINATOR` of [`BioMedCloud-backend`](https://github.com/BioMedCloud/BioMedCloud-backend).
 
 ## License
 
