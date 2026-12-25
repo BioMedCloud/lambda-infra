@@ -25,6 +25,15 @@
         "jobQueue": "BioMedCloudG64xlargeJobQueue",
         "jobDefinition": "BioMedCloudTwoDGaussianG64xlargeJobDefinition"
       }
+    ],
+    "resnet50": [
+      {
+        "tier": "medium",
+        "maxSizeGB": null,
+        "instanceType": "g6.xlarge",
+        "jobQueue": "BioMedCloudG6XlargeJobQueue",
+        "jobDefinition": "BioMedCloudResnet50G6XlargeJobDefinition"
+      }
     ]
   }
 }
