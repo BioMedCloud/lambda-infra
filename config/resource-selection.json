@@ -37,11 +37,11 @@
     ],
     "spleen_seg": [
       {
-        "tier": "medium",
+        "tier": "small",
         "maxSizeGB": null,
-        "instanceType": "g6.xlarge",
-        "jobQueue": "BioMedCloudG6XlargeJobQueue",
-        "jobDefinition": "BioMedCloudSpleenSegG6XlargeJobDefinition"
+        "instanceType": "c7i.xlarge",
+        "jobQueue": "BioMedCloudC7iXlargeJobQueue",
+        "jobDefinition": "BioMedCloudSpleenSegC7iXlargeJobDefinition"
       }
     ]
   }
