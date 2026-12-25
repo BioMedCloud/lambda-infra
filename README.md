@@ -4,13 +4,13 @@ AWS CDK app that deploys the Lambda functions of BioMedCloud, a cloud computing 
 
 | Function | Purpose |
 | --- | --- |
-| `SMLMBatchTrigger` | Selects the queue and job definition, and submits a job. |
-| `SMLMBatchDescriber` | Returns the status of jobs. |
-| `SMLMBatchTerminator` | Terminates a job. |
+| `BioMedBatchTrigger` | Selects the queue and job definition, and submits a job. |
+| `BioMedBatchDescriber` | Returns the status of jobs. |
+| `BioMedBatchTerminator` | Terminates a job. |
 
 ## Size-aware instance selection
 
-`config/resource-selection.json` maps each benchmarked algorithm and the size of the input archive to a job queue and a job definition (1 GB = 1024^3 bytes, upper bounds are inclusive). Algorithms that are not in the table, and tasks whose input size is unknown, use the default queue `SMLMJobQueue` and the job definition `SMLM<Algorithm>JobDefinition`.
+`config/resource-selection.json` maps each benchmarked algorithm and the size of the input archive to a job queue and a job definition (1 GB = 1024^3 bytes, upper bounds are inclusive). Algorithms that are not in the table, and tasks whose input size is unknown, use the default queue `BioMedJobQueue` and the job definition `BioMed<Algorithm>JobDefinition`.
 
 The queues and job definitions in the table are created by the `BioMedCloudSizeTiersStack` in [`batch-infra`](https://github.com/BioMedCloud/batch-infra), which must be deployed first. The names in the two repos must match.
 
@@ -18,7 +18,7 @@ The queues and job definitions in the table are created by the `BioMedCloudSizeT
 
 | Variable | Set on | Description |
 | --- | --- | --- |
-| `SIZE_AWARE_SELECTION` | `SMLMBatchTrigger` | `true` by default. Set it to `false` to send every job to the default queue. |
+| `SIZE_AWARE_SELECTION` | `BioMedBatchTrigger` | `true` by default. Set it to `false` to send every job to the default queue. |
 | `CDK_DEFAULT_ACCOUNT`, `CDK_DEFAULT_REGION` | your computer | Set by the CDK CLI from the current AWS profile. You don't need to set them. |
 
 ## Setup

@@ -41,20 +41,20 @@ test.each([undefined, null, 0, -1, NaN, Infinity, "1000"])(
   (size) => {
     expect(selectResources("two_d_gaussian", size)).toEqual({
       tier: "default",
-      jobQueue: "SMLMJobQueue",
-      jobDefinition: "SMLMTwoDGaussianJobDefinition",
+      jobQueue: "BioMedJobQueue",
+      jobDefinition: "BioMedTwoDGaussianJobDefinition",
       reason: "size_unknown",
     });
   },
 );
 
 test.each([
-  ["inspr_biplane", "SMLMInsprBiplaneJobDefinition"],
-  ["mock", "SMLMMockJobDefinition"],
+  ["inspr_biplane", "BioMedInsprBiplaneJobDefinition"],
+  ["mock", "BioMedMockJobDefinition"],
 ])("%s has no benchmark and uses the default queue", (taskType, jobDefinition) => {
   expect(selectResources(taskType, 10 * GB)).toEqual({
     tier: "default",
-    jobQueue: "SMLMJobQueue",
+    jobQueue: "BioMedJobQueue",
     jobDefinition,
     reason: "algorithm_not_profiled",
   });
@@ -62,7 +62,7 @@ test.each([
 
 test("selection can be disabled", () => {
   expect(selectResources("two_d_gaussian", GB, false)).toMatchObject({
-    jobQueue: "SMLMJobQueue",
+    jobQueue: "BioMedJobQueue",
     reason: "disabled",
   });
 });

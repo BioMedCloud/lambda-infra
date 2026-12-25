@@ -1,6 +1,6 @@
 {
   "default": {
-    "jobQueue": "SMLMJobQueue"
+    "jobQueue": "BioMedJobQueue"
   },
   "algorithms": {
     "two_d_gaussian": [

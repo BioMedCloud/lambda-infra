@@ -70,7 +70,7 @@ export function selectResources(
   const fallback = (reason: Selection["reason"]): Selection => ({
     tier: "default",
     jobQueue: selectionTable.default.jobQueue,
-    jobDefinition: `SMLM${getAlgorithmName(taskType)}JobDefinition`,
+    jobDefinition: `BioMed${getAlgorithmName(taskType)}JobDefinition`,
     reason,
   });
 

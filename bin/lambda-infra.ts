@@ -4,7 +4,7 @@ import * as cdk from "aws-cdk-lib";
 import { LambdaInfraStack } from "../lib/lambda-infra-stack";
 
 const app = new cdk.App();
-new LambdaInfraStack(app, "SMLMCloudLambdaInfraStack", {
+new LambdaInfraStack(app, "BioMedCloudLambdaInfraStack", {
   description: "This stack includes the Lambda infrastructure for BioMedCloud",
   /* If you don't specify 'env', this stack will be environment-agnostic.
    * Account/Region-dependent features and context lookups will not work,

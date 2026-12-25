@@ -9,14 +9,14 @@ test("creates the three Lambda functions with their deployed names", () => {
   const template = Template.fromStack(stack);
 
   template.resourceCountIs("AWS::Lambda::Function", 3);
-  for (const name of ["SMLMBatchTrigger", "SMLMBatchDescriber", "SMLMBatchTerminator"]) {
+  for (const name of ["BioMedBatchTrigger", "BioMedBatchDescriber", "BioMedBatchTerminator"]) {
     template.hasResourceProperties("AWS::Lambda::Function", {
       FunctionName: name,
       Runtime: "nodejs24.x",
     });
   }
   template.hasResourceProperties("AWS::Lambda::Function", {
-    FunctionName: "SMLMBatchTrigger",
+    FunctionName: "BioMedBatchTrigger",
     Environment: { Variables: { SIZE_AWARE_SELECTION: "true" } },
   });
 });

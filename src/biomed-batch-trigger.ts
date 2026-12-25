@@ -37,7 +37,7 @@ export const handler: Handler<
   const client = new BatchClient();
   const input: SubmitJobCommandInput = {
     jobDefinition: selection.jobDefinition,
-    jobName: `SMLM${algName}Job`,
+    jobName: `BioMed${algName}Job`,
     jobQueue: selection.jobQueue,
     containerOverrides: {
       // Use environment variables to pass arguments

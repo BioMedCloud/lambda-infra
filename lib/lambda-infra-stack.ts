@@ -16,8 +16,8 @@ export class LambdaInfraStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props?: cdk.StackProps) {
     super(scope, id, props);
 
-    const triggerRole = new iam.Role(this, "SMLMBatchTriggerRole", {
-      roleName: "SMLMBatchTriggerRole",
+    const triggerRole = new iam.Role(this, "BioMedBatchTriggerRole", {
+      roleName: "BioMedBatchTriggerRole",
       assumedBy: new iam.ServicePrincipal("lambda.amazonaws.com"),
       description: "Execution Role for BioMedCloud Batch Trigger Lambda",
       managedPolicies: [
@@ -28,10 +28,10 @@ export class LambdaInfraStack extends cdk.Stack {
       ],
     });
 
-    new NodejsFunction(this, "SMLMBatchTrigger", {
-      functionName: "SMLMBatchTrigger",
+    new NodejsFunction(this, "BioMedBatchTrigger", {
+      functionName: "BioMedBatchTrigger",
       runtime: NODEJS_RUNTIME,
-      entry: path.join(__dirname, "../src/smlm-batch-trigger.ts"),
+      entry: path.join(__dirname, "../src/biomed-batch-trigger.ts"),
       handler: "handler",
       role: triggerRole,
       environment: {
@@ -43,8 +43,8 @@ export class LambdaInfraStack extends cdk.Stack {
       },
     });
 
-    const describerRole = new iam.Role(this, "SMLMBatchDescriberRole", {
-      roleName: "SMLMBatchDescriberRole",
+    const describerRole = new iam.Role(this, "BioMedBatchDescriberRole", {
+      roleName: "BioMedBatchDescriberRole",
       assumedBy: new iam.ServicePrincipal("lambda.amazonaws.com"),
       description: "Execution Role for BioMedCloud Batch Describer Lambda",
       managedPolicies: [
@@ -62,10 +62,10 @@ export class LambdaInfraStack extends cdk.Stack {
       },
     });
 
-    new NodejsFunction(this, "SMLMBatchDescriber", {
-      functionName: "SMLMBatchDescriber",
+    new NodejsFunction(this, "BioMedBatchDescriber", {
+      functionName: "BioMedBatchDescriber",
       runtime: NODEJS_RUNTIME,
-      entry: path.join(__dirname, "../src/smlm-batch-describer.ts"),
+      entry: path.join(__dirname, "../src/biomed-batch-describer.ts"),
       handler: "handler",
       role: describerRole,
       bundling: {
@@ -73,8 +73,8 @@ export class LambdaInfraStack extends cdk.Stack {
       },
     });
 
-    const terminatorRole = new iam.Role(this, "SMLMBatchTerminatorRole", {
-      roleName: "SMLMBatchTerminatorRole",
+    const terminatorRole = new iam.Role(this, "BioMedBatchTerminatorRole", {
+      roleName: "BioMedBatchTerminatorRole",
       assumedBy: new iam.ServicePrincipal("lambda.amazonaws.com"),
       description: "Execution Role for BioMedCloud Batch Terminator Lambda",
       managedPolicies: [
@@ -92,10 +92,10 @@ export class LambdaInfraStack extends cdk.Stack {
       },
     });
 
-    new NodejsFunction(this, "SMLMBatchTerminator", {
-      functionName: "SMLMBatchTerminator",
+    new NodejsFunction(this, "BioMedBatchTerminator", {
+      functionName: "BioMedBatchTerminator",
       runtime: NODEJS_RUNTIME,
-      entry: path.join(__dirname, "../src/smlm-batch-terminator.ts"),
+      entry: path.join(__dirname, "../src/biomed-batch-terminator.ts"),
       handler: "handler",
       role: terminatorRole,
       bundling: {
